@@ -188,8 +188,8 @@ public final class DigitalCredentialsApiModule: Module {
     }
 
     private static var isOpenId4VpSupported: Bool {
-        // See `RawRequestSession.swift` for the compiler check.
-        #if compiler(>=6.4.2)
+        // See `RawRequestSession.swift` for the SDK check.
+        #if canImport(IdentityDocumentServices, _version: 9.204)
             if #available(iOS 27.3, *) { return true }
         #endif
         return false
@@ -224,7 +224,7 @@ extension DocumentRegistrationRecord {
         let issuerKeyIdentifiers = supportedIssuerKeyIdentifiers.compactMap { Data(base64Encoded: $0) }
 
         if format == "dc+sd-jwt" {
-            #if compiler(>=6.4.2)
+            #if canImport(IdentityDocumentServices, _version: 9.204)
                 if #available(iOS 27.3, *) {
                     return VerifiableCredentialRegistration(
                         verifiableCredentialTypes: verifiableCredentialTypes,

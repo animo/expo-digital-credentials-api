@@ -5,8 +5,9 @@ import Foundation
 import IdentityDocumentServices
 import IdentityDocumentServicesUI
 
-// The iOS 27.3 SDK ships with Swift 6.4.2. Older Xcodes build the parsed Annex C scene only.
-#if compiler(>=6.4.2)
+// The raw request APIs are new in the iOS 27.3 SDK (IdentityDocumentServicesUI 9.204). Xcode 27.2 has the same
+// Swift version, so check the SDK, not the compiler. Older SDKs build the parsed Annex C scene only.
+#if canImport(IdentityDocumentServicesUI, _version: 9.204)
 
     /// A raw Annex C or OpenID4VP request from iOS 27.3, handed over in full.
     @available(iOS 27.3, *)
