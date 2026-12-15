@@ -121,7 +121,7 @@ struct DigitalCredentialsRequestView: View {
         )
     }
 
-    #if compiler(>=6.4.2)
+    #if canImport(IdentityDocumentServicesUI, _version: 9.204)
         @available(iOS 27.3, *)
         init(requestContext: ISO18013MobileDocumentRawRequestContext) {
             _model = StateObject(

@@ -35,8 +35,8 @@ struct IdentityDocumentProviderExtension: IdentityDocumentProvider {
     }
 
     var body: some IdentityDocumentRequestScene {
-        // See `RawRequestSession.swift` for the compiler check.
-        #if compiler(>=6.4.2)
+        // See `RawRequestSession.swift` for the SDK check.
+        #if canImport(IdentityDocumentServicesUI, _version: 9.204)
             // Raw requests from iOS 27.3. For Annex C, iOS then always shows the wallet selector.
             if #available(iOS 27.3, *) {
                 ISO18013MobileDocumentRawRequestScene { context in
