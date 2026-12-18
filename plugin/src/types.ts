@@ -1,4 +1,4 @@
-import type { IosSupportedDocumentType } from '../../src/iosDocumentTypes'
+import type { IosSupportedDocumentType, IosSupportedVerifiableCredentialType } from '../../src/iosDocumentTypes'
 
 export type DigitalCredentialsApiPluginOptions = {
   /**
@@ -25,11 +25,11 @@ export type DigitalCredentialsApiPluginOptions = {
     documentTypes?: IosSupportedDocumentType[]
 
     /**
-     * The SD-JWT VC types (`vct` values) the wallet can provide from iOS 27.3, e.g. `urn:eudi:pid:1`,
+     * The SD-JWT VC types (`vct` values) the wallet can provide from iOS 27.3, from Apple's allowed set,
      * written into the `…verifiable-credential-types` entitlement. Omitted when empty, since the
      * provisioning profile has to carry the entitlement too.
      */
-    verifiableCredentialTypes?: string[]
+    verifiableCredentialTypes?: IosSupportedVerifiableCredentialType[]
 
     /**
      * App group shared by the app and the provider extension, written into the entitlements and the

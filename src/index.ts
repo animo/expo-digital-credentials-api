@@ -8,7 +8,12 @@ export {
   removeAllCredentials,
   removeCredential,
 } from './api'
-export { iosSupportedDocumentTypes, type IosSupportedDocumentType } from './iosDocumentTypes'
+export {
+  type IosSupportedDocumentType,
+  type IosSupportedVerifiableCredentialType,
+  iosSupportedDocumentTypes,
+  iosSupportedVerifiableCredentialTypes,
+} from './iosDocumentTypes'
 export { defaultMatcher, matcherProtocols } from './matchers'
 export type {
   AndroidDcApiRequest,

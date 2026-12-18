@@ -106,7 +106,7 @@ Both platforms render the same React component from its own bundle, configured w
 |---|---|---|
 | `entry` | `dc-api/index` | Bundle root of the request UI, relative to the project root and without extension. Metro resolves platform variants, so `dc-api/index.ios.tsx` works. |
 | `ios.documentTypes` | — | Document types for the `…identity-document-services.document-provider.mobile-document-types` entitlement, from Apple's [allowed set](#supported-document-types). **The iOS extension is only generated when this is set.** |
-| `ios.verifiableCredentialTypes` | none | SD-JWT VC types (`vct` values) for the `…identity-document-services.document-provider.verifiable-credential-types` entitlement, e.g. `urn:eudi:pid:1`. On iOS 27.3 and later the `dc+sd-jwt` credentials of these types are registered, and the wallet answers OpenID4VP requests for them. Left out of the entitlements when empty. See [Verifiable credential types](#verifiable-credential-types). |
+| `ios.verifiableCredentialTypes` | none | SD-JWT VC types (`vct` values) for the `…identity-document-services.document-provider.verifiable-credential-types` entitlement, from Apple's [allowed set](#verifiable-credential-types). On iOS 27.3 and later the `dc+sd-jwt` credentials of these types are registered, and the wallet answers OpenID4VP requests for them. Left out of the entitlements when empty. See [Verifiable credential types](#verifiable-credential-types). |
 | `ios.excludedPackages` | see below | React Native or Expo packages with native code to leave out of the extension's autolinking, by npm package name.|
 | `ios.includedPackages` | — | The inverse: link only these React Native or Expo packages, leave out everything else. Setting both throws. |
 | `ios.appGroup` | `group.<bundleId>` | App group shared by the app and the extension. This package stores nothing in it by default, but it provides a storage directory accessible by both the main application and the DC API app extension. See [Sharing storage with the request UI](#sharing-storage-with-the-request-ui). |
@@ -205,20 +205,19 @@ the same registration flow works on both platforms. See [Apple Documentation](ht
 
 #### Verifiable credential types
 
-From iOS 27.3 the OS also matches SD-JWT VCs, for OpenID4VP requests. Your app is entitled to the
-`vct` values you list in `ios.verifiableCredentialTypes`. Apple publishes no allowed set, and its
-documentation names `urn:eudi:pid:1`, for an EU PID. A credential is registered by its `vct` and its
-`extendedVcts`, keeping the ones the app is entitled to, and skipped when none are. See
+From iOS 27.3 the OS also matches SD-JWT VCs, for OpenID4VP requests. It allows these `vct` values:
+
+- `urn:eudi:pid:1`
+- `urn:eudi:pid:de:1`
+
+Your app is entitled to the ones you list in `ios.verifiableCredentialTypes`. A credential is
+registered by its `vct` and its `extendedVcts`, keeping the ones the app is entitled to, and skipped
+when none are. See
 [Apple Documentation](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.identity-document-services.document-provider.verifiable-credential-types)
 for more information.
 
 The OpenID4VP support is compiled in when the app is built with Xcode 27.3 or later. Older Xcode
 versions build the extension without it.
-
-> [!WARNING]
-> Provisioning profiles can't carry the `…verifiable-credential-types` entitlement yet, so a signed
-> build that sets `ios.verifiableCredentialTypes` fails to sign. Simulator builds are not checked
-> against a profile.
 
 ## Usage
 
@@ -901,8 +900,7 @@ JSON object.
   the same as `isSupported()`.
 - Answer the `openid4vp-v1-*` requests from the raw request, as on Android.
 
-It needs a build with Xcode 27.3 or later. Signed builds can't use it yet, since provisioning
-profiles don't carry the entitlement.
+It needs a build with Xcode 27.3 or later.
 
 ## Known issues
 

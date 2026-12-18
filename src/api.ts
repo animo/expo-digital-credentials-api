@@ -223,7 +223,7 @@ function entitledDocumentTypes(module: { getEntitledDocumentTypes?(): string[] |
   return module.getEntitledDocumentTypes?.() ?? iosSupportedDocumentTypes
 }
 
-/** The same for SD-JWT VC types, without a fallback: Apple publishes no allowed set. */
+/** The same for SD-JWT VC types, without a fallback: the entitlement is optional, so it may be absent. */
 function entitledVerifiableCredentialTypes(module: {
   getEntitledVerifiableCredentialTypes?(): string[] | null
 }): readonly string[] {
