@@ -19,3 +19,11 @@ export const iosSupportedDocumentTypes = [
   'eu.europa.ec.av.1',
 ] as const
 export type IosSupportedDocumentType = (typeof iosSupportedDocumentTypes)[number]
+
+/**
+ * The SD-JWT VC types (`vct` values) Apple allows in the
+ * `com.apple.developer.identity-document-services.document-provider.verifiable-credential-types`
+ * entitlement, from iOS 27.3. The config plugin validates `ios.verifiableCredentialTypes` against it.
+ */
+export const iosSupportedVerifiableCredentialTypes = ['urn:eudi:pid:1', 'urn:eudi:pid:de:1'] as const
+export type IosSupportedVerifiableCredentialType = (typeof iosSupportedVerifiableCredentialTypes)[number]

@@ -1,5 +1,5 @@
 import { type ConfigPlugin, withEntitlementsPlist, withInfoPlist } from 'expo/config-plugins'
-import { iosSupportedDocumentTypes } from '../../../src/iosDocumentTypes'
+import { iosSupportedDocumentTypes, iosSupportedVerifiableCredentialTypes } from '../../../src/iosDocumentTypes'
 import {
   type DigitalCredentialsApiPluginOptions,
   getAppGroup,
@@ -11,14 +11,8 @@ import {
 export const withAppEntitlements: ConfigPlugin<DigitalCredentialsApiPluginOptions> = (config, options) => {
   const documentTypes = options.ios?.documentTypes ?? []
   const verifiableCredentialTypes = options.ios?.verifiableCredentialTypes ?? []
-  const invalid = documentTypes.filter(
-    (documentType) => !(iosSupportedDocumentTypes as readonly string[]).includes(documentType)
-  )
-  if (invalid.length > 0) {
-    throw new Error(
-      `Unsupported iOS document type(s) ${invalid.join(', ')}. Allowed document types are ${iosSupportedDocumentTypes.join(', ')}`
-    )
-  }
+  assertSupported('document type', documentTypes, iosSupportedDocumentTypes)
+  assertSupported('verifiable credential type', verifiableCredentialTypes, iosSupportedVerifiableCredentialTypes)
 
   const bundleIdentifier = config.ios?.bundleIdentifier
   if (!bundleIdentifier) {
@@ -59,6 +53,13 @@ export const withAppEntitlements: ConfigPlugin<DigitalCredentialsApiPluginOption
     config.modResults.EXPO_DC_API_VERIFIABLE_CREDENTIAL_TYPES = verifiableCredentialTypes
     return config
   })
+}
+
+function assertSupported(kind: string, values: string[], supported: readonly string[]) {
+  const invalid = values.filter((value) => !supported.includes(value))
+  if (invalid.length > 0) {
+    throw new Error(`Unsupported iOS ${kind}(s) ${invalid.join(', ')}. Allowed ${kind}s are ${supported.join(', ')}`)
+  }
 }
 
 function toArray(value: unknown): string[] {
